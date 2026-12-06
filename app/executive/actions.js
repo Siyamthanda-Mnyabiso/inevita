@@ -33,13 +33,13 @@ export async function signIn(_prev, fd) {
     await sb.auth.signOut();
     return { error: "This account does not have admin access." };
   }
-  redirect("/admin");
+  redirect("/executive");
 }
 
 export async function signOut() {
   const sb = await serverClient();
   await sb.auth.signOut();
-  redirect("/admin/login");
+  redirect("/executive/login");
 }
 
 // ---------------------------------------------------------------------------
@@ -67,7 +67,7 @@ export async function deleteConsultation(id) {
   const { sb } = await requireAdmin();
   const { error } = await sb.from("consultations").delete().eq("id", id);
   if (error) return { error: error.message };
-  redirect("/admin/consultations");
+  redirect("/executive/consultations");
 }
 
 // ---------------------------------------------------------------------------
@@ -101,7 +101,7 @@ export async function saveProject(_prev, fd) {
     return { error: error.code === "23505" ? "Another project already uses that page address." : error.message };
   }
   updateTag("projects");
-  redirect("/admin/work");
+  redirect("/executive/work");
 }
 
 export async function deleteProject(id) {
@@ -109,7 +109,7 @@ export async function deleteProject(id) {
   const { error } = await sb.from("projects").delete().eq("id", id);
   if (error) return { error: error.message };
   updateTag("projects");
-  redirect("/admin/work");
+  redirect("/executive/work");
 }
 
 // ---------------------------------------------------------------------------

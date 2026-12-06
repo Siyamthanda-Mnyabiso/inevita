@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
-import { saveSettings } from "@/app/admin/actions";
+import { saveSettings } from "@/app/executive/actions";
 import { Card, Field, inputCls } from "@/components/admin/ui";
 
 export default function SettingsForm({ settings }) {

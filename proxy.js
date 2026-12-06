@@ -27,17 +27,17 @@ export async function proxy(request) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
-  const onLogin = pathname === "/admin/login";
+  const onLogin = pathname === "/executive/login";
 
   if (!user && !onLogin) {
     const url = request.nextUrl.clone();
-    url.pathname = "/admin/login";
+    url.pathname = "/executive/login";
     url.search = "";
     return NextResponse.redirect(url);
   }
   if (user && onLogin && !request.nextUrl.searchParams.has("error")) {
     const url = request.nextUrl.clone();
-    url.pathname = "/admin";
+    url.pathname = "/executive";
     url.search = "";
     return NextResponse.redirect(url);
   }
@@ -47,5 +47,5 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/executive/:path*"],
 };

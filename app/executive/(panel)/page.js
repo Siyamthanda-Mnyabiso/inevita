@@ -36,13 +36,13 @@ export default async function Dashboard() {
       <Card className="mt-6 !p-0">
         <div className="flex items-center justify-between p-6">
           <h2 className="text-xl font-semibold tracking-tight">Recent requests</h2>
-          <Link href="/admin/consultations" className="text-sm font-medium underline-offset-4 hover:underline">View all</Link>
+          <Link href="/executive/consultations" className="text-sm font-medium underline-offset-4 hover:underline">View all</Link>
         </div>
         {recent.data?.length ? (
           <ul>
             {recent.data.map((c) => (
               <li key={c.id} className="border-t border-foreground/10">
-                <Link href={`/admin/consultations/${c.id}`} className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 hover:bg-foreground/[0.03]">
+                <Link href={`/executive/consultations/${c.id}`} className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 hover:bg-foreground/[0.03]">
                   <span className="font-medium">{c.name}</span>
                   <span className="text-sm text-foreground/60">
                     {c.kind === "consultation" ? "Consultation" : "Enquiry"} · {fmtDate(c.created_at)}

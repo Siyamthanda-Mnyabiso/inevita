@@ -10,14 +10,14 @@ export default async function WorkList() {
 
   return (
     <>
-      <PageHead title="Work" sub="Projects shown on the Work page and the home page." action={<LinkButton href="/admin/work/new">Add project</LinkButton>} />
+      <PageHead title="Work" sub="Projects shown on the Work page and the home page." action={<LinkButton href="/executive/work/new">Add project</LinkButton>} />
       <Card className="!p-0 overflow-hidden">
         {error && <p className="p-6 text-red-700">Could not load projects: {error.message}</p>}
         {!error && data.length === 0 && <p className="p-6 text-foreground/60">No projects yet.</p>}
         <ul>
           {data.map((p, i) => (
             <li key={p.id} className={i ? "border-t border-foreground/10" : ""}>
-              <Link href={`/admin/work/${p.id}`} className="flex items-center gap-4 p-4 hover:bg-foreground/[0.03] md:gap-6 md:px-6">
+              <Link href={`/executive/work/${p.id}`} className="flex items-center gap-4 p-4 hover:bg-foreground/[0.03] md:gap-6 md:px-6">
                 <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-foreground/[0.06]">
                   {p.cover_url && /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.cover_url} alt="" className="h-full w-full object-cover" />}
                 </div>
