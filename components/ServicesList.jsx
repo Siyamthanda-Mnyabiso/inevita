@@ -1,71 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { colorMap } from "@/lib/defaults";
 
 // After Skiper UI #24 (Tik tik color list): the section color follows the row
 // at the centre of the screen, and a preview card can be dragged around.
-const services = [
-  {
-    name: "Brand & Cultural Strategy",
-    bg: "#c2f84f",
-    fg: "#121212",
-    desc: "We help brands define who they are, understand the audiences they serve and identify opportunities to strengthen their relevance and positioning.",
-    items: [
-      "Brand positioning and identity direction",
-      "Brand communication and messaging",
-      "Cultural research and audience insights",
-      "Creative direction",
-      "Campaign strategy and concept development",
-    ],
-  },
-  {
-    name: "Video Production",
-    bg: "#ffffff",
-    fg: "#121212",
-    desc: "We transform ideas into compelling visual stories through considered cinematography, creative direction and professional production.",
-    items: [
-      "Brand commercials",
-      "Campaign and promotional videos",
-      "Product films and advertisements",
-      "Documentary and interview production",
-      "Event videography",
-      "Photography and visual content",
-      "Video editing and post-production",
-    ],
-  },
-  {
-    name: "Social Content Creation",
-    bg: "#121212",
-    fg: "#ffffff",
-    desc: "We develop platform-native content that helps brands communicate consistently, capture attention and build meaningful connections with their audiences.",
-    items: [
-      "Short-form video and Reels",
-      "Social-first campaign content",
-      "Content series and recurring formats",
-      "Creator-led and UGC-style content",
-      "Product and lifestyle content",
-      "Content repurposing and adaptation",
-      "Monthly content production",
-    ],
-  },
-  {
-    name: "Motion Design & AI Content Creation",
-    bg: "#f59e0b",
-    fg: "#121212",
-    desc: "We explore motion, digital design and emerging creative technologies to expand how brands communicate, visualise ideas and engage audiences.",
-    items: [
-      "Motion graphics and animated typography",
-      "2D and 3D visual design",
-      "AI-assisted creative development",
-      "Generative imagery and video",
-      "Product visualisation",
-      "Experimental visual storytelling",
-      "AI-enhanced campaign assets",
-    ],
-  },
-];
-
-export default function ServicesList() {
+export default function ServicesList({ services: data }) {
+  const services = data.map((s) => ({ ...s, ...colorMap[s.color], desc: s.description, items: s.capabilities }));
   const [active, setActive] = useState(0);
   const rows = useRef([]);
 
@@ -103,6 +44,7 @@ export default function ServicesList() {
   }, []);
 
   const cur = services[active];
+  if (!cur) return null;
 
   return (
     <motion.section
