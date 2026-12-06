@@ -2,19 +2,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const SERVICES = [
-  "Brand & Cultural Strategy",
-  "Video Production",
-  "Social Content Creation",
-  "Motion Design & AI Content Creation",
-];
-const TIMES = ["Morning (8:00 to 12:00)", "Afternoon (12:00 to 17:00)", "Evening (17:00 to 19:00)"];
-
 const field =
   "w-full rounded-2xl border border-foreground/15 bg-white px-5 py-4 text-base outline-none transition-colors placeholder:text-foreground/40 focus:border-foreground";
 const label = "mb-2 block text-sm font-medium";
 
-export default function ContactForm() {
+export default function ContactForm({ services: SERVICES = [], times: TIMES = [] }) {
   const [type, setType] = useState("consultation");
   const [services, setServices] = useState([]);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
