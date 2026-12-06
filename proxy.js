@@ -37,8 +37,9 @@ export async function proxy(request) {
 
   const { pathname } = request.nextUrl;
   const onLogin = pathname === "/executive/login";
+  const onSetup = pathname === "/executive/setup";
 
-  if (!user && !onLogin) {
+  if (!user && !onLogin && !onSetup) {
     const url = request.nextUrl.clone();
     url.pathname = "/executive/login";
     url.search = "";
