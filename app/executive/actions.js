@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
 import { serverClient } from "@/lib/supabase/server";
+import { publicClient } from "@/lib/supabase/public";
 
 const str = (fd, key, max) => {
   const v = fd.get(key);
@@ -30,8 +31,43 @@ export async function signIn(_prev, fd) {
 
   const { data: row } = await sb.from("admins").select("user_id").eq("user_id", data.user.id).maybeSingle();
   if (!row) {
+    // First-time setup: succeeds only for the allowed email while no admin exists.
+    const { data: claimed } = await sb.rpc("claim_first_admin");
+    if (!claimed) {
+      await sb.auth.signOut();
+      return { error: "This account does not have admin access." };
+    }
+  }
+  redirect("/executive");
+}
+
+// One-time setup: create the first admin account. The database only allows
+// this while no admin exists and only for the pre-approved email.
+export async function setupAdmin(_prev, fd) {
+  const email = str(fd, "email", 200).toLowerCase();
+  const password = typeof fd.get("password") === "string" ? fd.get("password") : "";
+  const confirm = typeof fd.get("confirm") === "string" ? fd.get("confirm") : "";
+
+  const open = await publicClient().rpc("admin_setup_open");
+  if (open.data !== true) redirect("/executive/login");
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email address." };
+  if (password.length < 10) return { error: "Use a password of at least 10 characters." };
+  if (password !== confirm) return { error: "The two passwords do not match." };
+
+  const sb = await serverClient();
+  const { data, error } = await sb.auth.signUp({ email, password });
+  if (error) return { error: error.message };
+
+  // Email confirmation is switched on: no session until the link is clicked.
+  if (!data.session) {
+    return { info: "Check your inbox for a confirmation email, click the link, then sign in on the login page." };
+  }
+
+  const { data: claimed } = await sb.rpc("claim_first_admin");
+  if (!claimed) {
     await sb.auth.signOut();
-    return { error: "This account does not have admin access." };
+    return { error: "That email is not allowed to set up the admin account." };
   }
   redirect("/executive");
 }

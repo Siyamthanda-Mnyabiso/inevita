@@ -1,5 +1,21 @@
 import { Suspense } from "react";
+import Link from "next/link";
+import { publicClient } from "@/lib/supabase/public";
 import LoginForm from "./LoginForm";
+
+// Shown only until the first admin exists.
+async function SetupLink() {
+  const { data } = await publicClient().rpc("admin_setup_open");
+  if (data !== true) return null;
+  return (
+    <p className="mt-6 text-center text-sm text-foreground/60">
+      First time here?{" "}
+      <Link href="/executive/setup" className="font-medium text-foreground underline underline-offset-4">
+        Set up the admin account
+      </Link>
+    </p>
+  );
+}
 
 export const metadata = { title: "Sign in | Inevita Admin" };
 
@@ -25,6 +41,9 @@ export default function LoginPage() {
           <p className="mt-2 text-foreground/60">Manage consultations, work and site content.</p>
           <Suspense fallback={null}>
             <LoginForm />
+          </Suspense>
+          <Suspense fallback={null}>
+            <SetupLink />
           </Suspense>
         </div>
       </div>
