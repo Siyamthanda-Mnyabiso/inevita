@@ -1,6 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
-import { deleteConsultation, saveConsultationNotes, setConsultationStatus } from "@/app/admin/actions";
+import { deleteConsultation, saveConsultationNotes, setConsultationStatus } from "@/app/executive/actions";
 import { Card, STATUS_LABEL, inputCls } from "@/components/admin/ui";
 
 export default function ConsultationControls({ id, status, notes, email }) {

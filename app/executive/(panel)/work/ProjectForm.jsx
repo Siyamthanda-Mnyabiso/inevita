@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useState, useTransition } from "react";
 import Link from "next/link";
-import { deleteProject, saveProject } from "@/app/admin/actions";
+import { deleteProject, saveProject } from "@/app/executive/actions";
 import { browserClient } from "@/lib/supabase/browser";
 import { Card, Field, inputCls } from "@/components/admin/ui";
 
@@ -128,7 +128,7 @@ export default function ProjectForm({ project, serviceNames }) {
           <button type="submit" disabled={saving || busy} className="mt-5 w-full rounded-full bg-foreground py-3 text-sm font-semibold text-white disabled:opacity-60">
             {saving ? "Saving..." : "Save project"}
           </button>
-          <Link href="/admin/work" className="mt-3 block text-center text-sm font-medium text-foreground/60 hover:text-foreground">Cancel</Link>
+          <Link href="/executive/work" className="mt-3 block text-center text-sm font-medium text-foreground/60 hover:text-foreground">Cancel</Link>
         </Card>
 
         <Card>

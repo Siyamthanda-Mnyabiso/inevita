@@ -1,6 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
-import { deleteService, reorderServices, saveService } from "@/app/admin/actions";
+import { deleteService, reorderServices, saveService } from "@/app/executive/actions";
 import { Card, Field, inputCls } from "@/components/admin/ui";
 import { colorMap } from "@/lib/defaults";
 

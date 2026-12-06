@@ -1,23 +1,23 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { signOut } from "@/app/admin/actions";
+import { signOut } from "@/app/executive/actions";
 
 const links = [
-  ["/admin", "Dashboard"],
-  ["/admin/consultations", "Consultations"],
-  ["/admin/work", "Work"],
-  ["/admin/services", "Services"],
-  ["/admin/settings", "Settings"],
+  ["/executive", "Dashboard"],
+  ["/executive/consultations", "Consultations"],
+  ["/executive/work", "Work"],
+  ["/executive/services", "Services"],
+  ["/executive/settings", "Settings"],
 ];
 
 export default function AdminNav({ email }) {
   const path = usePathname();
-  const on = (href) => (href === "/admin" ? path === href : path.startsWith(href));
+  const on = (href) => (href === "/executive" ? path === href : path.startsWith(href));
   return (
     <aside className="flex flex-col gap-4 border-b border-foreground/10 bg-white p-4 lg:sticky lg:top-0 lg:h-svh lg:justify-between lg:border-b-0 lg:border-r lg:p-6">
       <div className="flex flex-col gap-4 lg:gap-10">
-        <Link href="/admin" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+        <Link href="/executive" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="" className="h-7 w-auto" />
           Inevita

@@ -24,7 +24,7 @@ export default async function Consultations({ searchParams }) {
           {TABS.map(([k, label]) => (
             <Link
               key={k}
-              href={`/admin/consultations?status=${k}${term ? `&q=${encodeURIComponent(term)}` : ""}`}
+              href={`/executive/consultations?status=${k}${term ? `&q=${encodeURIComponent(term)}` : ""}`}
               aria-current={status === k ? "page" : undefined}
               className={`rounded-full px-5 py-2.5 text-sm font-medium ${status === k ? "bg-foreground text-white" : "bg-white hover:bg-foreground/[0.06]"}`}
             >
@@ -56,7 +56,7 @@ export default async function Consultations({ searchParams }) {
                 {data.map((c) => (
                   <tr key={c.id} className="border-t border-foreground/10 hover:bg-foreground/[0.03]">
                     <td className="px-6 py-4">
-                      <Link href={`/admin/consultations/${c.id}`} className="font-medium hover:underline">{c.name}</Link>
+                      <Link href={`/executive/consultations/${c.id}`} className="font-medium hover:underline">{c.name}</Link>
                       <div className="text-foreground/50">{c.company || c.email}</div>
                     </td>
                     <td className="px-6 py-4">{c.kind === "consultation" ? "Consultation" : "Enquiry"}</td>

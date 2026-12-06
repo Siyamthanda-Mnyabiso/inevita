@@ -23,7 +23,7 @@ export default async function ConsultationDetail({ params }) {
 
   return (
     <>
-      <Link href="/admin/consultations" className="text-sm font-medium text-foreground/60 hover:text-foreground">Back to consultations</Link>
+      <Link href="/executive/consultations" className="text-sm font-medium text-foreground/60 hover:text-foreground">Back to consultations</Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">{c.name}</h1>
       <p className="mt-1 text-foreground/60">{c.kind === "consultation" ? "Consultation request" : "General enquiry"}</p>
 
