@@ -5,6 +5,15 @@ import { NextResponse } from "next/server";
 // visitors to the login page. Real authorization happens in requireAdmin()
 // and in the database policies.
 export async function proxy(request) {
+  // Without the Supabase variables the panel cannot work. Say so plainly
+  // instead of crashing with a bare 500.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    return new NextResponse(
+      "The admin panel is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, then redeploy.",
+      { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow" } },
+    );
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
